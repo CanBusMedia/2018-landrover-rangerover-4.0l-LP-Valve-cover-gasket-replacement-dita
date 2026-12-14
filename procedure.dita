@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="procedure-timing-cover">
+  <title>Removal of cylinder head cover gasket Left and Right.</title>
+  <shortdesc>Use this porcedure to remove both cylinder head cover gaskets.</shortdesc>
+  <taskbody>
+    <prereq>
+      <hazardstatement type-="warning">
+        <messagepanel>
+          <typeofhazard>
+            Pressurized cooling system. HOT!
+          </typeofhazard>
+          <consequence>
+            High-temperature coolant may cause severe skin burns on contact.
+          </consequence>
+          <howtoavoid>Allow time for teh engine to cool down, before any work regarding the cooling
+            system.</howtoavoid>
+        </messagepanel>
+      </hazardstatement>
+      <p>Before starting any repair, PPE must be worn to deviate from injury.</p>
+      <p>Proper Work order listed below:</p>
+      <ol>
+        <li><xref href="topics/tasks/coolingSystem.dita">Cooling System</xref> - Drain and Refill. </li>
+
+        <li><xref href="topics/tasks/upperInletManifold.dita">Upper Inlet Manifold</xref> - Removal
+          of the Upper Inlet Manifold Gasket. </li>
+        <li><xref href="Left-Cover-Gasket">Left Cover Gasket</xref> - Removal of the Left Cylinder
+          Head Cover Gasket. </li>
+
+        <li><xref href="Right-Cover-Gasket.dita">Right Cover Gasket</xref> - Removal of the Right
+          Cylinder Head Cover Gasket. </li>
+      </ol>
+      <p>Parts needing to be replaced during service</p>
+      <ul>
+        <li> Coolant <ph outputclass="part-number">P/N LRN2279</ph>
+          <ph outputclass="part-quantity">1x</ph>. </li>
+        <li> Inlet manifold Gasket <ph outputclass="part-number">P/N ERR6621</ph>
+          <ph outputclass="part-quantity">1x</ph>. </li>
+        <li> Cover gaskets <ph outputclass="part-number">P/N LVC100260</ph>
+          <ph outputclass="part-quantity">2x</ph>. </li>
+        <li> Valve Cover Bolts each side <ph outputclass="part-number">P/N ERR7370</ph>
+          <ph outputclass="part-quantity">2x</ph>, <ph outputclass="part-number">P/N ERR7371</ph>
+          <ph outputclass="part-quantity">2x</ph>. </li>
+      </ul>
+    </prereq>
+    <context>
+      <p><b>Both banks</b> maybe serviced at the same time with the Inlet Manifold Removed.</p>
+    </context>
+
+    <steps>
+      <step>
+        <cmd>Drain cooling system</cmd>
+        <info>
+          <note>
+            <p>For more detailed instructions for draining the cooling system, start here <xref
+                href="topics/tasks/coolingSystem.dita">Cooling System
+              </xref>.</p>
+          </note>
+
+        </info>
+      </step>
+
+
+    </steps>
+
+  </taskbody>
+</task>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="cooling-system-drain-refill">
+
+  <title>Drain and refill the cooling system</title>
+  <shortdesc>Use the approved vehicle-specific procedure to drain and refill the cooling system.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>Coolant Drain Pan</li>
+        <li>Coolant <ph outputclass="part-number">P/N LRN2279</ph>
+          <ph outputclass="part-quantity">1x</ph>.</li>
+        <li>Pneumatic vacuum coolant filler <ph outputclass="part-number">JLR-1839</ph>
+          <image href="../../assets/images/LJRCoolantVacuum.png" alt="Vacuum Coolant Filler" /></li>
+
+      </ul>
+    </prereq>
+    <context>
+      <p>Draining Coolant System.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Secure and Raise Vehicle.</cmd>
+        <info>
+          <fig>
+            <title>Raise vehicle safetly</title>
+            <image href="../../assets/images/vehicleOnLift.jpg" />
+          </fig>
+        </info>
+      </step>
+
+    </steps>
+    <result>
+      <p>Describe the expected condition after completing the procedure.</p>
+    </result>
+  </taskbody>
+</task>

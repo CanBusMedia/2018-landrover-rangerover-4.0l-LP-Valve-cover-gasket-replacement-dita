@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="landrover-timing-cover-map">
+
+  <title>2018 Land Rover Range Rover 3.0 SC Timing Cover Service</title>
+
+
+  <topicref href="topics/concepts/vehicle-overview.dita" type="concept" />
+
+  <topicref href="topics/concepts/timing-cover-system.dita" type="concept">
+    <topicref href="topics/references/timing-cover-specifications.dita" type="reference" />
+  </topicref>
+
+  <topicref href="topics/tasks/timing-cover-service.dita" type="task">
+    <topicref href="topics/tasks/coolingSystem.dita" type="task" />
+    <topicref href="topics/tasks/upperInletManifold.dita" type="task" />
+    <topicref href="procedure.dita" type="task" />
+    <topicref href="topics/tasks/remove-timing-cover.dita" type="task" />
+    <topicref href="topics/tasks/install-timing-cover.dita" type="task" />
+
+
+  </topicref>
+</map>

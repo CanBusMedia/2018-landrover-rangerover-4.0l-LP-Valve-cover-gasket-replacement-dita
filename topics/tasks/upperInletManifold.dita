@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="upper-inlet-manifold-removal">
+  <title>Remove the upper inlet manifold</title>
+  <shortdesc>Use the approved vehicle-specific procedure to remove the upper inlet manifold.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Add the approved vehicle-specific prerequisites, tools, and safety requirements.</p>
+    </prereq>
+    <context>
+      <p>Add relevant vehicle configuration and service context.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Add the first approved service step.</cmd>
+      </step>
+    </steps>
+    <result>
+      <p>Describe the expected condition after completing the procedure.</p>
+    </result>
+  </taskbody>
+</task>
