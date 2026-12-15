@@ -11,13 +11,8 @@
     <topicref href="topics/references/timing-cover-specifications.dita" type="reference" />
   </topicref>
 
-  <topicref href="topics/tasks/timing-cover-service.dita" type="task">
+  <topicref href="procedure.dita" type="task">
     <topicref href="topics/tasks/coolingSystem.dita" type="task" />
     <topicref href="topics/tasks/upperInletManifold.dita" type="task" />
-    <topicref href="procedure.dita" type="task" />
-    <topicref href="topics/tasks/remove-timing-cover.dita" type="task" />
-    <topicref href="topics/tasks/install-timing-cover.dita" type="task" />
-
-
   </topicref>
 </map>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
-<task id="procedure-timing-cover">
+<task id="procedure-valve-covers">
   <title>Removal of cylinder head cover gasket Left and Right.</title>
   <shortdesc>Use this porcedure to remove both cylinder head cover gaskets.</shortdesc>
   <taskbody>
@@ -24,10 +24,10 @@
 
         <li><xref href="topics/tasks/upperInletManifold.dita">Upper Inlet Manifold</xref> - Removal
           of the Upper Inlet Manifold Gasket. </li>
-        <li><xref href="Left-Cover-Gasket">Left Cover Gasket</xref> - Removal of the Left Cylinder
+        <li id="left-cover-gasket"><xref href="#procedure-valve-covers/left-cover-gasket">Left Cover Gasket</xref> - Removal of the Left Cylinder
           Head Cover Gasket. </li>
 
-        <li><xref href="Right-Cover-Gasket.dita">Right Cover Gasket</xref> - Removal of the Right
+        <li id="right-cover-gasket"><xref href="#procedure-valve-covers/right-cover-gasket">Right Cover Gasket</xref> - Removal of the Right
           Cylinder Head Cover Gasket. </li>
       </ol>
       <p>Parts needing to be replaced during service</p>
@@ -56,12 +56,8 @@
                 href="topics/tasks/coolingSystem.dita">Cooling System
               </xref>.</p>
           </note>
-
         </info>
       </step>
-
-
     </steps>
-
   </taskbody>
 </task>

@@ -23,15 +23,24 @@
         <cmd>Secure and Raise Vehicle.</cmd>
         <info>
           <fig>
-            <title>Raise vehicle safetly</title>
+            <title>Remove resevour filler cap and Raise vehicle safetly.</title>
             <image href="../../assets/images/vehicleOnLift.jpg" />
           </fig>
         </info>
       </step>
-
+      <step>
+        <cmd>Loosen Radiator Drain Plug</cmd>
+         <info>
+          <fig>
+            <title>Remove radiator drain plug; drain coolant.</title>
+            <image href="../../assets/images/radiatorDrainPlug.jpg" />
+          </fig>
+        </info>
+        
+      </step>
     </steps>
     <result>
-      <p>Describe the expected condition after completing the procedure.</p>
+      <p>Cooling system partial drain, continue service.</p>
     </result>
   </taskbody>
 </task>
