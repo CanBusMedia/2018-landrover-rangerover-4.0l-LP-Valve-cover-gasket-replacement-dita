@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="left-cylinder-head-cover-removal">
+  <title>Remove the Left Cylinder Head Cover</title>
+  <shortdesc>Remove the left cylinder head cover and gasket for service.</shortdesc>
+  <taskbody>
+    <prereq>
+
+      <p>Procedure and parts replacements that need performing.</p>
+      <ul>
+        <li>Drain Cooling System</li>
+        <li>Removal of the Upper Inlet Manifold</li>
+      </ul>
+      <p>Parts</p>
+      <ul>
+        <li> Cover gaskets <ph outputclass="part-number">P/N LVC100260</ph>
+          <ph outputclass="part-quantity">2x</ph>. </li>
+        <li> Valve Cover Bolts each side <ph outputclass="part-number">P/N ERR7370</ph>
+          <ph outputclass="part-quantity">2x</ph>, <ph outputclass="part-number">P/N ERR7371</ph>
+          <ph outputclass="part-quantity">2x</ph>.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>This procedure showcases replacement of the Cylinder Head Cover gaskets.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Remove spark plug wires and dip stick.</cmd>
+
+        <info>
+          <ul>
+            <li>Remove the spark plugs wires that run along the cylinder head cover.</li>
+            <li>Remove the bolt securing dipstick to Cylinder Head Cover.</li>
+          </ul>
+
+          <note>
+            <image href="../../assets/images/plugWiresClip.jpg" />
+          </note>
+        </info>
+      </step>
+
+      <step>
+        <cmd>Remove 4x bolts to Cylinder Head Cover.</cmd>
+
+
+        <info>
+          
+          <ul>
+            <li>Remove all four bolts from Cover.</li>
+            <li>Lift up and remove Cylinder Head Cover.</li>
+            <li>Remove old gasket.</li>
+            <li>clean mating surfaces.</li>
+            <li>Install new gasket.</li>
+          </ul>
+          <image href="../../assets/images/cylinderCoverGasketLH.jpg"
+            alt="Cylinder head cover bolts and gasket" />
+        </info>
+
+      </step>
+
+    </steps>
+    <result>
+      <p>The left cylinder head cover is removed.</p>
+      <p>Reverse order to reinstall.</p>
+    </result>
+    <postreq>
+      <p>Inspect the cylinder head cover and mating surfaces before installing replacement gaskets.</p>
+    </postreq>
+  </taskbody>
+</task>

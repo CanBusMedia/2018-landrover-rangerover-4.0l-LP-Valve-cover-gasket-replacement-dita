@@ -71,13 +71,17 @@
       </step>
 
       <step>
-        <cmd>Cylinder Head Cover Removal Left side (Front Passenger)</cmd>
+        <cmd><xref href="topics/tasks/leftCylHeadCoverRemoval.dita"></xref>Cylinder Head Cover Removal Left side (Front Passenger)</cmd>
         <info>
           <note>
             <p>This is the complete tear down of the left Cylinder Head Cover.</p>
+            <image href="../../assets/images/cylinderHeadCovers.jpg"/>
           </note>
         </info>
       </step>
     </steps>
+    <section id="right-cylinder-head-cover">
+      <title>Right Cylinder Head Cover</title>
+    </section>
   </taskbody>
 </task>

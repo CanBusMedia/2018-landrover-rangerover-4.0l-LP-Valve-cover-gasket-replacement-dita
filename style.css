@@ -265,12 +265,60 @@ p { text-transform: capitalize; }
 }
 
 .linked-task-steps {
-  margin: 0;
-  padding-left: 22px;
+  display: grid;
+  gap: 10px;
 }
 
-.linked-task-steps li { padding-left: 4px; }
+.linked-task-followup {
+  margin: 10px 0 0 36px;
+}
+
+.linked-task-followup[hidden] { display: none; }
+
 .linked-task-command { font-weight: 700; }
+
+.linked-step-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.linked-step-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.linked-step-header::-webkit-details-marker { display: none; }
+
+.linked-step-header::after {
+  margin-left: auto;
+  color: var(--green);
+  content: "+";
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.linked-step-card[open] .linked-step-header::after { content: "\2212"; }
+
+.linked-step-num {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  color: #fff;
+  background: var(--green);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.linked-step-content {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--line);
+}
 
 .step-media {
   position: relative;

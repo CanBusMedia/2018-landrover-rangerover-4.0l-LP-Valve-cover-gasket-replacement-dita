@@ -86,37 +86,46 @@ async function loadDitaProcedure() {
 
       const taskTitle = taskXml.querySelector("task > title")?.textContent || "";
       const taskShortdesc = taskXml.querySelector("shortdesc");
-      let out = `<div class="linked-task-content"><h4>${taskTitle}</h4>`;
+      let overview = `<div class="linked-task-content"><h4>${taskTitle}</h4>`;
 
       if (taskShortdesc) {
-        out += `<p class="linked-task-shortdesc">${renderNodes(taskShortdesc, topicHref)}</p>`;
+        overview += `<p class="linked-task-shortdesc">${renderNodes(taskShortdesc, topicHref)}</p>`;
       }
 
       const sections = [["prereq", "Prerequisites"], ["context", "Context"]];
       sections.forEach(([tag, heading]) => {
         const section = taskbody.querySelector(`:scope > ${tag}`);
         if (section) {
-          out += `<section class="linked-task-section"><h5>${heading}</h5>${renderNodes(section, topicHref)}</section>`;
+          overview += `<section class="linked-task-section"><h5>${heading}</h5>${renderNodes(section, topicHref)}</section>`;
         }
       });
+      overview += `</div>`;
 
       const taskSteps = taskbody.querySelectorAll(":scope > steps > step");
+      let stepContent = "";
       if (taskSteps.length) {
-        out += `<section class="linked-task-section"><h5>Steps</h5><ol class="linked-task-steps">`;
-        taskSteps.forEach((taskStep) => {
+        stepContent += `<section class="linked-task-section"><h5>Steps</h5><div class="linked-task-steps">`;
+        taskSteps.forEach((taskStep, index) => {
           const command = taskStep.querySelector(":scope > cmd");
           const info = taskStep.querySelector(":scope > info");
-          out += `<li>${command ? `<div class="linked-task-command">${renderNodes(command, topicHref)}</div>` : ""}${info ? renderNodes(info, topicHref) : ""}</li>`;
+          stepContent += `
+            <details class="linked-step-card">
+              <summary class="linked-step-header">
+                <span class="linked-step-num">Step ${index + 1}</span>
+                <span class="linked-task-command">${command ? renderNodes(command, topicHref) : "View step details"}</span>
+              </summary>
+              ${info ? `<div class="linked-step-content">${renderNodes(info, topicHref)}</div>` : ""}
+            </details>`;
         });
-        out += `</ol></section>`;
+        stepContent += `</div></section>`;
       }
 
       const result = taskbody.querySelector(":scope > result");
       if (result) {
-        out += `<section class="linked-task-section"><h5>Expected result</h5>${renderNodes(result, topicHref)}</section>`;
+        stepContent += `<section class="linked-task-section"><h5>Expected result</h5>${renderNodes(result, topicHref)}</section>`;
       }
 
-      return `${out}</div>`;
+      return { overview, stepContent };
     }
 
     async function loadLinkedTask(details) {
@@ -127,7 +136,7 @@ async function loadDitaProcedure() {
       const panel = details.querySelector(".linked-task-panel");
       details.dataset.topicLoading = "true";
       panel.classList.remove("error");
-      panel.textContent = "Loading cooling-system procedure...";
+      panel.textContent = "Loading linked procedure...";
 
       try {
         const response = await fetch(details.dataset.topicHref);
@@ -142,11 +151,25 @@ async function loadDitaProcedure() {
           throw new Error("XML Parsing Error: " + parseError.textContent);
         }
 
-        panel.innerHTML = renderLinkedTask(taskXml, details.dataset.topicHref);
+        const linkedTask = renderLinkedTask(taskXml, details.dataset.topicHref);
+        if (details.dataset.showLinkedSteps === "true") {
+          panel.innerHTML = linkedTask.overview;
+          const followup = details.nextElementSibling;
+          followup.innerHTML = linkedTask.stepContent;
+          followup.hidden = !linkedTask.stepContent;
+        } else {
+          panel.innerHTML = `${linkedTask.overview}${linkedTask.stepContent}`;
+        }
         details.dataset.topicLoaded = "true";
       } catch (err) {
         panel.classList.add("error");
-        panel.textContent = `Unable to load the cooling-system procedure: ${err.message}`;
+        panel.textContent = `Unable to load the linked procedure: ${err.message}`;
+        if (details.dataset.showLinkedSteps === "true") {
+          const followup = details.nextElementSibling;
+          followup.classList.add("error");
+          followup.textContent = `Unable to load the linked procedure: ${err.message}`;
+          followup.hidden = false;
+        }
       } finally {
         delete details.dataset.topicLoading;
       }
@@ -171,6 +194,7 @@ async function loadDitaProcedure() {
       const info = step.querySelector(":scope > info");
       const substeps = step.querySelectorAll(":scope > substeps > substep");
       const topicHref = step.querySelector(":scope xref")?.getAttribute("href");
+      const showLinkedStepsBelow = Boolean(cmd?.querySelector(":scope > xref"));
 
       let subHtml = "";
       if (substeps.length) {
@@ -188,7 +212,7 @@ async function loadDitaProcedure() {
       }
 
       html += `
-        <details class="step-card"${topicHref ? ` data-topic-href="${topicHref}"` : ""}>
+        <details class="step-card"${topicHref ? ` data-topic-href="${topicHref}"${showLinkedStepsBelow ? ` data-show-linked-steps="true"` : ""}` : ""}>
           <summary class="step-header">
             <span class="step-num">Step ${idx + 1}</span>
             <h3 class="cmd">${cmd ? renderNodes(cmd) : ""}</h3>
@@ -196,9 +220,10 @@ async function loadDitaProcedure() {
           <div class="step-content">
             ${info ? `<div class="info">${renderNodes(info)}</div>` : ""}
             ${subHtml}
-            ${topicHref ? `<div class="linked-task-panel" aria-live="polite">Expand this step to load the cooling-system procedure.</div>` : ""}
+            ${topicHref ? `<div class="linked-task-panel" aria-live="polite">Expand this step to load the linked procedure.</div>` : ""}
           </div>
         </details>
+        ${showLinkedStepsBelow ? `<div class="linked-task-followup" hidden></div>` : ""}
       `;
     });
     html += `</section>`;
@@ -208,6 +233,23 @@ async function loadDitaProcedure() {
     if (result) {
       html += `<section class="card result-card"><h2>Post-Service Verification</h2>${renderNodes(result)}</section>`;
     }
+
+    const taskSections = xml.querySelectorAll("taskbody > section");
+    taskSections.forEach((section) => {
+      const sectionTitle = section.querySelector(":scope > title");
+      const sectionContent = Array.from(section.childNodes)
+        .filter((node) => node !== sectionTitle)
+        .map((node) => renderNodes(node))
+        .join("");
+      html += `
+        <details class="step-card dita-section-card">
+          <summary class="step-header">
+            <span class="step-num">Section</span>
+            <h3 class="cmd">${sectionTitle?.textContent || ""}</h3>
+          </summary>
+          <div class="step-content">${sectionContent}</div>
+        </details>`;
+    });
 
     root.innerHTML = html;
 
@@ -268,6 +310,10 @@ async function loadDitaProcedure() {
           loadLinkedTask(details);
         }
       });
+    });
+
+    root.querySelectorAll('details.step-card[data-show-linked-steps="true"]').forEach((details) => {
+      loadLinkedTask(details);
     });
 
     root.querySelectorAll("a.dita-xref[data-topic-href]").forEach((link) => {

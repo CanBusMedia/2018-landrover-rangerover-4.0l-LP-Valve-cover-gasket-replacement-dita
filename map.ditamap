@@ -14,5 +14,6 @@
   <topicref href="procedure.dita" type="task">
     <topicref href="topics/tasks/coolingSystem.dita" type="task" />
     <topicref href="topics/tasks/upperInletManifold.dita" type="task" />
+    <topicref href="topics/tasks/leftCylHeadCoverRemoval.dita" type="task" />
   </topicref>
 </map>
