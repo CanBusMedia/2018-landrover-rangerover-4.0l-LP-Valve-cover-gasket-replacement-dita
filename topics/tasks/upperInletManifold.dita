@@ -2,25 +2,25 @@
 <!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
 <task id="upper-inlet-manifold-removal">
   <title>Remove the Upper Inlet Manifold</title>
-  <shortdesc>Vehicle-specific procedure in removal of the Upper Inlet Manifold.</shortdesc>
+  <shortdesc>This procedure covers removal of the upper inlet manifold.</shortdesc>
   <taskbody>
     <prereq>
       <hazardstatement type="warning">
         <messagepanel>
           <typeofhazard>
             <p>
-              <b>Electrical Warning!</b>
+              <b>Electrical warning:</b>
             </p>
           </typeofhazard>
-          <howtoavoid>Loosen negative terminal and disconnect.</howtoavoid>
+          <howtoavoid>Loosen and disconnect the negative terminal.</howtoavoid>
         </messagepanel>
       </hazardstatement>
       <p>
-        <b>Parts Needed:</b>
+        <b>Parts needed:</b>
       </p>
       <ul>
-        <li> Inlet manifold Gasket <ph outputclass="part-number">P/N ERR6621</ph>
-          <ph outputclass="part-quantity">1x</ph>. </li>
+        <li>Inlet manifold gasket <ph outputclass="part-number">P/N ERR6621</ph>
+          <ph outputclass="part-quantity">1x</ph>.</li>
       </ul>
 
     </prereq>
@@ -29,10 +29,10 @@
     </context>
     <steps>
       <step>
-        <cmd>Remove Upper Inlet Manifold</cmd>
+        <cmd>Remove the upper inlet manifold.</cmd>
         <info>
           <fig>
-            <title>Removal of The Upper Inlet Manifold is required to access Cylinder Heads.</title>
+            <title>The upper inlet manifold must be removed to access the cylinder heads.</title>
             <image href="../../assets/images/upperInletManifold.jpg" />
           </fig>
         </info>
@@ -40,7 +40,7 @@
 
     </steps>
     <result>
-      <p>Upper Inlet Manifold now removed, access to both right and left Cylinder Head Covers.</p>
+      <p>The upper inlet manifold has been removed, providing access to both the right and left cylinder head covers.</p>
     </result>
   </taskbody>
 </task>

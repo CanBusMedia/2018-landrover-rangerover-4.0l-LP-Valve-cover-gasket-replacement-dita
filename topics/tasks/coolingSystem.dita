@@ -7,32 +7,32 @@
   <taskbody>
     <prereq>
       <ul>
-        <li>Coolant Drain Pan</li>
+        <li>Coolant drain pan</li>
         <li>Coolant <ph outputclass="part-number">P/N LRN2279</ph>
           <ph outputclass="part-quantity">1x</ph>.</li>
         <li>Pneumatic vacuum coolant filler <ph outputclass="part-number">JLR-1839</ph>
-          <image href="../../assets/images/LJRCoolantVacuum.png" alt="Vacuum Coolant Filler" /></li>
+          <image href="../../assets/images/LJRCoolantVacuum.png" alt="Vacuum coolant filler" /></li>
 
       </ul>
     </prereq>
     <context>
-      <p>Draining Coolant System.</p>
+      <p>Drain the cooling system.</p>
     </context>
     <steps>
       <step>
-        <cmd>Secure and Raise Vehicle.</cmd>
+        <cmd>Secure and raise the vehicle.</cmd>
         <info>
           <fig>
-            <title>Remove resevour filler cap and Raise vehicle safetly.</title>
+            <title>Remove the reservoir filler cap and raise the vehicle safely.</title>
             <image href="../../assets/images/vehicleOnLift.jpg" />
           </fig>
         </info>
       </step>
       <step>
-        <cmd>Loosen Radiator Drain Plug</cmd>
+        <cmd>Loosen the radiator drain plug.</cmd>
          <info>
           <fig>
-            <title>Remove radiator drain plug; drain coolant.</title>
+            <title>Remove the radiator drain plug and drain the coolant.</title>
             <image href="../../assets/images/radiatorDrainPlug.jpg" />
           </fig>
         </info>
@@ -40,7 +40,7 @@
       </step>
     </steps>
     <result>
-      <p>Cooling system partial drain, continue service.</p>
+      <p>The cooling system has been partially drained; continue with the service.</p>
     </result>
   </taskbody>
 </task>

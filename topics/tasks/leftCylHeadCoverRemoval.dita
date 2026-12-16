@@ -6,31 +6,31 @@
   <taskbody>
     <prereq>
 
-      <p>Procedure and parts replacements that need performing.</p>
+      <p>The following procedures and parts replacements are required:</p>
       <ul>
-        <li>Drain Cooling System</li>
-        <li>Removal of the Upper Inlet Manifold</li>
+        <li>Drain the cooling system.</li>
+        <li>Remove the upper inlet manifold.</li>
       </ul>
-      <p>Parts</p>
+      <p>Parts:</p>
       <ul>
-        <li> Cover gaskets <ph outputclass="part-number">P/N LVC100260</ph>
-          <ph outputclass="part-quantity">2x</ph>. </li>
-        <li> Valve Cover Bolts each side <ph outputclass="part-number">P/N ERR7370</ph>
+        <li>Cover gaskets <ph outputclass="part-number">P/N LVC100260</ph>
+          <ph outputclass="part-quantity">2x</ph>.</li>
+        <li>Valve cover bolts per side: <ph outputclass="part-number">P/N ERR7370</ph>
           <ph outputclass="part-quantity">2x</ph>, <ph outputclass="part-number">P/N ERR7371</ph>
           <ph outputclass="part-quantity">2x</ph>.</li>
       </ul>
     </prereq>
     <context>
-      <p>This procedure showcases replacement of the Cylinder Head Cover gaskets.</p>
+      <p>This procedure covers replacement of the left cylinder head cover gasket.</p>
     </context>
     <steps>
       <step>
-        <cmd>Remove spark plug wires and dip stick.</cmd>
+        <cmd>Remove the spark plug wires and dipstick.</cmd>
 
         <info>
           <ul>
-            <li>Remove the spark plugs wires that run along the cylinder head cover.</li>
-            <li>Remove the bolt securing dipstick to Cylinder Head Cover.</li>
+            <li>Remove the spark plug wires that run along the cylinder head cover.</li>
+            <li>Remove the bolt securing the dipstick to the cylinder head cover.</li>
           </ul>
 
           <note>
@@ -40,17 +40,17 @@
       </step>
 
       <step>
-        <cmd>Remove 4x bolts to Cylinder Head Cover.</cmd>
+        <cmd>Remove the four bolts from the cylinder head cover.</cmd>
 
 
         <info>
           
           <ul>
-            <li>Remove all four bolts from Cover.</li>
-            <li>Lift up and remove Cylinder Head Cover.</li>
-            <li>Remove old gasket.</li>
-            <li>clean mating surfaces.</li>
-            <li>Install new gasket.</li>
+            <li>Remove all four bolts from the cover.</li>
+            <li>Lift the cylinder head cover up and remove it.</li>
+            <li>Remove the old gasket.</li>
+            <li>Clean the mating surfaces.</li>
+            <li>Install the new gasket.</li>
           </ul>
           <image href="../../assets/images/cylinderCoverGasketLH.jpg"
             alt="Cylinder head cover bolts and gasket" />
@@ -61,7 +61,7 @@
     </steps>
     <result>
       <p>The left cylinder head cover is removed.</p>
-      <p>Reverse order to reinstall.</p>
+      <p>Reinstall the components in reverse order.</p>
     </result>
     <postreq>
       <p>Inspect the cylinder head cover and mating surfaces before installing replacement gaskets.</p>
