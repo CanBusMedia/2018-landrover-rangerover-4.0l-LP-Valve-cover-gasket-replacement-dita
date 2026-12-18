@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Range Rover Timing Cover Service</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <strong>LAND ROVER</strong>
+        <span>Workshop Information</span>
+      </div>
+    </header>
+
+    <div class="manual-layout">
+      <aside class="manual-nav" aria-label="Service manual contents">
+        <h2>Contents</h2>
+        <nav id="dita-nav">
+          <p>Loading topics...</p>
+        </nav>
+        <section
+          class="manual-support"
+          aria-label="Fictional technical support contacts"
+        >
+          <h2>Techline</h2>
+          <p>
+            Technician support line<br /><a href="tel:+18005550142"
+              >1-800-555-0142</a
+            >
+          </p>
+          <p>
+            <a
+              href="https://RangeRover.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              >rangeRover.com</a
+            >
+          </p>
+          <p class="manual-support-note">Fictional demo contact details.</p>
+        </section>
+      </aside>
+
+      <main id="manual-root" class="manual-content" tabindex="-1">
+        <p>Loading procedure...</p>
+      </main>
+    </div>
+
+    <div
+      id="video-modal"
+      class="video-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="video-modal-title"
+      hidden
+    >
+      <div class="video-modal-backdrop" data-video-close></div>
+      <section class="video-modal-content">
+        <button
+          class="video-modal-close"
+          type="button"
+          aria-label="Close video"
+          data-video-close
+        >
+          &times;
+        </button>
+        <h2 id="video-modal-title">Vehicle on lift</h2>
+        <video
+          id="vehicle-lift-video"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+        <p
+          id="video-modal-status"
+          class="video-modal-status"
+          aria-live="polite"
+        ></p>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

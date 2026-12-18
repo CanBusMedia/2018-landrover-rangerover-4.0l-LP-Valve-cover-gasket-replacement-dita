@@ -3,83 +3,89 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Range Rover Timing Cover Service</title>
+    <title>Range Rover Cylinder Head Cover Gasket Procedure</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header class="topbar">
-      <div>
+  <body class="landing-page">
+    <header class="landing-topbar">
+      <a class="brand-mark" href="index.html" aria-label="Land Rover workshop home">
         <strong>LAND ROVER</strong>
         <span>Workshop Information</span>
-      </div>
+      </a>
+      <span class="landing-edition">Range Rover • 4.0L V8</span>
     </header>
 
-    <div class="manual-layout">
-      <aside class="manual-nav" aria-label="Service manual contents">
-        <h2>Contents</h2>
-        <nav id="dita-nav">
-          <p>Loading topics...</p>
-        </nav>
-        <section
-          class="manual-support"
-          aria-label="Fictional technical support contacts"
-        >
-          <h2>Techline</h2>
-          <p>
-            Technician support line<br /><a href="tel:+18005550142"
-              >1-800-555-0142</a
-            >
+    <main class="landing-main">
+      <section class="landing-hero" aria-labelledby="landing-title">
+        <div class="landing-copy">
+          <p class="landing-kicker">Workshop procedure</p>
+          <h1 id="landing-title">Remove the Left and Right Cylinder Head Cover Gaskets</h1>
+          <p class="landing-summary">
+            Follow the complete service procedure for removing both cylinder head cover gaskets on a 2018 Range Rover 4.0L V8.
           </p>
-          <p>
-            <a
-              href="https://RangeRover.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              >rangeRover.com</a
-            >
-          </p>
-          <p class="manual-support-note">Fictional demo contact details.</p>
-        </section>
-      </aside>
+          <a class="enter-procedure" href="procedure.html">
+            Enter procedure
+            <span aria-hidden="true">→</span>
+          </a>
+          <dl class="procedure-facts">
+            <div>
+              <dt>Vehicle</dt>
+              <dd>Range Rover</dd>
+            </div>
+            <div>
+              <dt>Engine</dt>
+              <dd>4.0L V8</dd>
+            </div>
+            <div>
+              <dt>Service</dt>
+              <dd>Gasket removal</dd>
+            </div>
+          </dl>
+        </div>
 
-      <main id="manual-root" class="manual-content" tabindex="-1">
-        <p>Loading procedure...</p>
-      </main>
-    </div>
-
-    <div
-      id="video-modal"
-      class="video-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="video-modal-title"
-      hidden
-    >
-      <div class="video-modal-backdrop" data-video-close></div>
-      <section class="video-modal-content">
-        <button
-          class="video-modal-close"
-          type="button"
-          aria-label="Close video"
-          data-video-close
-        >
-          &times;
-        </button>
-        <h2 id="video-modal-title">Vehicle on lift</h2>
-        <video
-          id="vehicle-lift-video"
-          controls
-          playsinline
-          preload="metadata"
-        ></video>
-        <p
-          id="video-modal-status"
-          class="video-modal-status"
-          aria-live="polite"
-        ></p>
+        <figure class="landing-hero-image">
+          <img
+            src="assets/images/cylinderHeadCovers.jpg"
+            alt="Range Rover cylinder head covers"
+          />
+          <figcaption>Cylinder head cover service</figcaption>
+        </figure>
       </section>
-    </div>
 
-    <script src="app.js"></script>
+      <section class="landing-gallery" aria-labelledby="gallery-title">
+        <div class="gallery-heading">
+          <p class="landing-kicker">Procedure overview</p>
+          <h2 id="gallery-title">Key service areas</h2>
+        </div>
+        <div class="gallery-grid">
+          <figure>
+            <img
+              src="assets/images/rightCylHeadCover.jpg"
+              alt="Right cylinder head cover"
+            />
+            <figcaption>Right cylinder head cover</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/images/cylinderCoverGasketLH.jpg"
+              alt="Left cylinder cover gasket"
+            />
+            <figcaption>Left cylinder cover gasket</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/images/upperInletManifold.jpg"
+              alt="Upper inlet manifold"
+            />
+            <figcaption>Upper inlet manifold</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <span>Land Rover workshop service reference</span>
+      <a href="procedure.html">Open procedure</a>
+    </footer>
   </body>
 </html>
