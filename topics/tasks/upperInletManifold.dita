@@ -33,7 +33,8 @@
         <info>
           <fig>
             <title>The upper inlet manifold must be removed to access the cylinder heads.</title>
-            <image href="../../assets/images/upperInletManifold.jpg" />
+            <image href="../../assets/images/upperInletManifold.jpg"
+              alt="Upper inlet manifold" />
           </fig>
         </info>
       </step>

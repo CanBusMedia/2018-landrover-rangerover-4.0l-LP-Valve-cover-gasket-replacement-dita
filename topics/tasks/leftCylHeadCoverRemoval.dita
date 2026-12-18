@@ -5,16 +5,15 @@
   <shortdesc>Remove the left cylinder head cover and gasket for service.</shortdesc>
   <taskbody>
     <prereq>
-
-      <p>The following procedures and parts replacements are required:</p>
+      <p>Complete the following procedures and obtain the following parts:</p>
       <ul>
         <li>Drain the cooling system.</li>
         <li>Remove the upper inlet manifold.</li>
       </ul>
-      <p>Parts:</p>
+      <p>Required parts:</p>
       <ul>
         <li>Cover gaskets <ph outputclass="part-number">P/N LVC100260</ph>
-          <ph outputclass="part-quantity">2x</ph>.</li>
+          <ph outputclass="part-quantity">1x</ph>.</li>
         <li>Valve cover bolts per side: <ph outputclass="part-number">P/N ERR7370</ph>
           <ph outputclass="part-quantity">2x</ph>, <ph outputclass="part-number">P/N ERR7371</ph>
           <ph outputclass="part-quantity">2x</ph>.</li>
@@ -26,28 +25,24 @@
     <steps>
       <step>
         <cmd>Remove the spark plug wires and dipstick.</cmd>
-
         <info>
           <ul>
             <li>Remove the spark plug wires that run along the cylinder head cover.</li>
             <li>Remove the bolt securing the dipstick to the cylinder head cover.</li>
           </ul>
-
           <note>
-            <image href="../../assets/images/plugWiresClip.jpg" />
+            <image href="../../assets/images/plugWiresClip.jpg"
+              alt="Spark plug wires and dipstick on the cylinder head cover" />
           </note>
         </info>
       </step>
 
       <step>
         <cmd>Remove the four bolts from the cylinder head cover.</cmd>
-
-
         <info>
-          
           <ul>
-            <li>Remove all four bolts from the cover.</li>
-            <li>Lift the cylinder head cover up and remove it.</li>
+            <li>Remove the four bolts from the cover.</li>
+            <li>Lift and remove the cylinder head cover.</li>
             <li>Remove the old gasket.</li>
             <li>Clean the mating surfaces.</li>
             <li>Install the new gasket.</li>
@@ -55,16 +50,11 @@
           <image href="../../assets/images/cylinderCoverGasketLH.jpg"
             alt="Cylinder head cover bolts and gasket" />
         </info>
-
       </step>
-
     </steps>
     <result>
       <p>The left cylinder head cover is removed.</p>
       <p>Reinstall the components in reverse order.</p>
     </result>
-    <postreq>
-      <p>Inspect the cylinder head cover and mating surfaces before installing replacement gaskets.</p>
-    </postreq>
   </taskbody>
 </task>

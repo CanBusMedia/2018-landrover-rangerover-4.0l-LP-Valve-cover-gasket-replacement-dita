@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
 <task id="procedure-valve-covers">
-  <title>Remove the Left and Right Cylinder Head Cover Gaskets</title>
+  <title>Removal of the Left and Right Cylinder Head Cover Gaskets</title>
   <shortdesc>Use this procedure to remove both cylinder head cover gaskets.</shortdesc>
   <taskbody>
     <prereq>
@@ -35,6 +35,7 @@
       </ul>
     </prereq>
     <context>
+      <image href="assets/images/cylinderHeadCovers.jpg" />
       <p><b>Both banks</b> may be serviced at the same time with the inlet manifold removed.</p>
     </context>
 
@@ -51,7 +52,7 @@
 
       <step>
         <cmd>Remove the upper inlet manifold.</cmd>
-         <info>
+        <info>
           <note>
             <p>For detailed removal instructions, see <xref
                 href="topics/tasks/upperInletManifold.dita">Upper inlet manifold</xref>.</p>
@@ -60,17 +61,16 @@
       </step>
 
       <step>
-        <cmd><xref href="topics/tasks/leftCylHeadCoverRemoval.dita"></xref>Remove the left cylinder head cover (front passenger side).</cmd>
+        <cmd><xref href="topics/tasks/leftCylHeadCoverRemoval.dita">Remove the left cylinder head cover (front passenger side).</xref></cmd>
         <info>
           <note>
             <p>This step covers the complete teardown of the left cylinder head cover.</p>
-            <image href="assets/images/cylinderHeadCovers.jpg" />
           </note>
         </info>
       </step>
 
       <step>
-        <cmd><xref href="topics/tasks/rightCylHeadCoverRemoval.dita"></xref>Remove the right cylinder head cover (driver side).</cmd>
+        <cmd><xref href="topics/tasks/rightCylHeadCoverRemoval.dita">Remove the right cylinder head cover (driver side).</xref></cmd>
       </step>
     </steps>
   </taskbody>

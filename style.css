@@ -26,10 +26,6 @@ body {
     var(--canvas);
 }
 
-p {
-  text-transform: capitalize;
-}
-
 .topbar {
   height: 72px;
   display: flex;
@@ -111,8 +107,8 @@ p {
   max-width: 720px;
   margin: 0;
   color: var(--green);
-  font-size: clamp(2.6rem, 5vw, 5rem);
-  line-height: 1.02;
+  font-size: clamp(2.4rem, 4.2vw, 4.25rem);
+  line-height: 1.16;
   letter-spacing: -0.035em;
   text-transform: capitalize;
 }
@@ -378,7 +374,37 @@ p {
 }
 
 .doc-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  align-items: center;
+  gap: 28px;
   line-height: 1.5;
+}
+
+.doc-header-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.doc-header-copy h1,
+.doc-header-copy .shortdesc {
+  margin: 0;
+}
+
+.doc-header-image-wrap {
+  width: 200px;
+}
+
+.doc-header-image {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(23, 63, 53, 0.16);
 }
 
 .manual-content h1 {
@@ -565,10 +591,6 @@ p {
   margin: 0 0 8px;
   color: var(--green);
   font-size: 0.9rem;
-}
-
-.linked-task-section p:last-of-type {
-  font-weight: 700;
 }
 
 .linked-task-steps {
@@ -777,6 +799,18 @@ p {
   text-transform: none;
 }
 
+.hot-text {
+  padding: 2px 6px;
+  background: rgba(180, 30, 30, 0.12);
+  border-radius: 3px;
+}
+
+.ppe-text {
+  padding: 2px 6px;
+  background: rgba(40, 95, 180, 0.16);
+  border-radius: 3px;
+}
+
 .dita-table {
   width: 100%;
   border-collapse: collapse;
@@ -915,5 +949,13 @@ p {
 
   .manual-content h1 {
     font-size: 1.65rem;
+  }
+
+  .doc-header {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-header-image {
+    height: 220px;
   }
 }

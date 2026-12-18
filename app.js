@@ -20,58 +20,86 @@ async function loadDitaProcedure() {
     // 1. Header (<title> and <shortdesc>)
     const title = xml.querySelector("task > title")?.textContent || "";
     const shortdesc = xml.querySelector("shortdesc")?.textContent || "";
+    const titleImage = xml.querySelector("taskbody > context > image");
+    const titleImageUrl = titleImage
+      ? new URL(titleImage.getAttribute("href"), window.location.href).href
+      : "";
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "\"": "&quot;",
+      "'": "&#39;"
+    })[character]);
 
     let html = `
       <header class="doc-header">
-        <span class="badge">Land Rover Range Rover • Cylinder Head Cover Gaskets - 4.0L v8</span>
-        <h1>${title}</h1>
-        <p class="shortdesc">${shortdesc}</p>
+        <div class="doc-header-copy">
+          <span class="badge">Land Rover Range Rover • Cylinder Head Cover Gaskets - 4.0L v8</span>
+          <h1>${escapeHtml(title)}</h1>
+          <p class="shortdesc">${escapeHtml(shortdesc)}</p>
+        </div>
+        ${titleImageUrl ? `<div class="doc-header-image-wrap"><img class="doc-header-image" src="${escapeHtml(titleImageUrl)}" alt="Cylinder head covers" /></div>` : ""}
       </header>
     `;
 
     // Helper to recursively convert nested DITA tags into HTML
-    function renderNodes(parent, topicHref = "procedure.dita") {
+    function renderNodes(parent, topicHref = "procedure.dita", renderLinks = true) {
       let out = "";
       parent.childNodes.forEach((node) => {
         if (node.nodeType === Node.TEXT_NODE) {
-          out += node.textContent;
+          const text = escapeHtml(node.textContent);
+          if (/\bhot\b/i.test(node.textContent)) {
+            out += `<span class="hot-text">${text}</span>`;
+          } else if (/personal protective equipment\s*\(PPE\)/i.test(node.textContent)) {
+            out += `<span class="ppe-text">${text}</span>`;
+          } else {
+            out += text;
+          }
         } else if (node.nodeType === Node.ELEMENT_NODE) {
           const tag = node.tagName.toLowerCase();
           if (tag === "p") {
-            out += `<p>${renderNodes(node, topicHref)}</p>`;
+            out += `<p>${renderNodes(node, topicHref, renderLinks)}</p>`;
           } else if (tag === "b") {
-            out += `<strong>${renderNodes(node, topicHref)}</strong>`;
+            out += `<strong>${renderNodes(node, topicHref, renderLinks)}</strong>`;
           } else if (tag === "ul") {
-            out += `<ul>${renderNodes(node, topicHref)}</ul>`;
+            out += `<ul>${renderNodes(node, topicHref, renderLinks)}</ul>`;
           } else if (tag === "ol") {
-            out += `<ol>${renderNodes(node, topicHref)}</ol>`;
+            out += `<ol>${renderNodes(node, topicHref, renderLinks)}</ol>`;
           } else if (tag === "li") {
-            out += `<li>${renderNodes(node, topicHref)}</li>`;
+            out += `<li>${renderNodes(node, topicHref, renderLinks)}</li>`;
           } else if (tag === "ph") {
             const outputclass = node.getAttribute("outputclass");
             if (outputclass === "part-number" || outputclass === "part-quantity") {
-              out += `<span class="${outputclass}">${renderNodes(node, topicHref)}</span>`;
+              out += `<span class="${outputclass}">${renderNodes(node, topicHref, renderLinks)}</span>`;
             } else {
-              out += renderNodes(node, topicHref);
+              out += renderNodes(node, topicHref, renderLinks);
             }
           } else if (tag === "image") {
+            if (node.parentElement?.tagName.toLowerCase() === "context") {
+              return;
+            }
             const src = node.getAttribute("href");
             const imageUrl = new URL(src, new URL(topicHref, window.location.href)).href;
             const alt = node.querySelector("alt")?.textContent || node.getAttribute("alt") || "Service diagram";
             const hasVideo = /(?:^|\/)vehicleOnLift\.jpg$/i.test(src);
             out += `
               <figure class="step-media${hasVideo ? " step-media-video" : ""}">
-                <img src="${imageUrl}" alt="${alt}" loading="lazy" />
-                ${hasVideo ? `<button class="video-open-button" type="button" data-video-src="assets/mp4/liftingRangeRover.mp4" aria-label="Play vehicle lift video">+</button>` : ""}
+                <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(alt)}" loading="lazy" />
+                ${hasVideo ? `<button class="video-open-button" type="button" data-video-src="assets/mp4/landRoverProject.mp4" aria-label="Play vehicle lift video">+</button>` : ""}
               </figure>`;
           } else if (tag === "xref") {
             const href = node.getAttribute("href");
-            out += `<a href="#${href}" class="dita-xref" data-topic-href="${href}">${renderNodes(node, topicHref)}</a>`;
+            if (renderLinks) {
+              out += `<a href="#${escapeHtml(href)}" class="dita-xref" data-topic-href="${escapeHtml(href)}">${renderNodes(node, topicHref, renderLinks)}</a>`;
+            } else {
+              out += renderNodes(node, topicHref, renderLinks);
+            }
           } else if (tag === "note") {
             const type = node.getAttribute("type") || "note";
-            out += `<div class="callout callout-${type}"><span class="callout-label">${type.toUpperCase()}</span>${renderNodes(node, topicHref)}</div>`;
+            out += `<div class="callout callout-${escapeHtml(type)}"><span class="callout-label">${escapeHtml(type.toUpperCase())}</span>${renderNodes(node, topicHref, renderLinks)}</div>`;
           } else {
-            out += renderNodes(node, topicHref);
+            out += renderNodes(node, topicHref, renderLinks);
           }
         }
       });
@@ -86,7 +114,7 @@ async function loadDitaProcedure() {
 
       const taskTitle = taskXml.querySelector("task > title")?.textContent || "";
       const taskShortdesc = taskXml.querySelector("shortdesc");
-      let overview = `<div class="linked-task-content"><h4>${taskTitle}</h4>`;
+      let overview = `<div class="linked-task-content"><h4>${escapeHtml(taskTitle)}</h4>`;
 
       if (taskShortdesc) {
         overview += `<p class="linked-task-shortdesc">${renderNodes(taskShortdesc, topicHref)}</p>`;
@@ -215,7 +243,7 @@ async function loadDitaProcedure() {
         <details class="step-card"${topicHref ? ` data-topic-href="${topicHref}"${showLinkedStepsBelow ? ` data-show-linked-steps="true"` : ""}` : ""}>
           <summary class="step-header">
             <span class="step-num">Step ${idx + 1}</span>
-            <h3 class="cmd">${cmd ? renderNodes(cmd) : ""}</h3>
+            <h3 class="cmd">${cmd ? renderNodes(cmd, "procedure.dita", false) : ""}</h3>
           </summary>
           <div class="step-content">
             ${info ? `<div class="info">${renderNodes(info)}</div>` : ""}
@@ -239,13 +267,13 @@ async function loadDitaProcedure() {
       const sectionTitle = section.querySelector(":scope > title");
       const sectionContent = Array.from(section.childNodes)
         .filter((node) => node !== sectionTitle)
-        .map((node) => renderNodes(node))
+        .map((node) => node.nodeType === Node.TEXT_NODE ? escapeHtml(node.textContent) : renderNodes(node))
         .join("");
       html += `
         <details class="step-card dita-section-card">
           <summary class="step-header">
             <span class="step-num">Section</span>
-            <h3 class="cmd">${sectionTitle?.textContent || ""}</h3>
+            <h3 class="cmd">${escapeHtml(sectionTitle?.textContent || "")}</h3>
           </summary>
           <div class="step-content">${sectionContent}</div>
         </details>`;
@@ -278,7 +306,7 @@ async function loadDitaProcedure() {
     });
 
     videoPlayer.addEventListener("error", () => {
-      videoStatus.textContent = "Video unavailable. Confirm assets/mp4/liftingRangeRover.mp4 exists.";
+      videoStatus.textContent = "Video unavailable. Confirm assets/mp4/landRoverProject.mp4 exists.";
     });
 
     function closeVideoModal() {

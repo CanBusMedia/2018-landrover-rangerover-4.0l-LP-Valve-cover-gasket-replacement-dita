@@ -24,7 +24,8 @@
         <info>
           <fig>
             <title>Remove the reservoir filler cap and raise the vehicle safely.</title>
-            <image href="../../assets/images/vehicleOnLift.jpg" />
+            <image href="../../assets/images/vehicleOnLift.jpg"
+              alt="Vehicle raised on a lift" />
           </fig>
         </info>
       </step>
@@ -33,7 +34,8 @@
          <info>
           <fig>
             <title>Remove the radiator drain plug and drain the coolant.</title>
-            <image href="../../assets/images/radiatorDrainPlug.jpg" />
+            <image href="../../assets/images/radiatorDrainPlug.jpg"
+              alt="Radiator drain plug" />
           </fig>
         </info>
         

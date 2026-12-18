@@ -5,13 +5,12 @@
   <shortdesc>This procedure covers removal of the right cylinder head cover and gasket.</shortdesc>
   <taskbody>
     <prereq>
-
-      <p>The following procedures and parts replacements are required:</p>
+      <p>Complete the following procedures and obtain the following parts:</p>
       <ul>
         <li>Drain the cooling system.</li>
         <li>Remove the upper inlet manifold.</li>
       </ul>
-      <p>Parts:</p>
+      <p>Required parts:</p>
       <ul>
         <li>Cover gaskets <ph outputclass="part-number">P/N LVC100260</ph>
           <ph outputclass="part-quantity">1x</ph>.</li>
@@ -21,9 +20,7 @@
       </ul>
     </prereq>
     <context>
-      <p>
-
-        This procedure covers replacement of the right cylinder head cover gasket.</p>
+      <p>This procedure covers replacement of the right cylinder head cover gasket.</p>
     </context>
     <steps>
       <step>
@@ -34,7 +31,8 @@
             <li>Remove the two bolts and free the coolant line.</li>
             <li>Loosen both coolant hose clamps and remove the hoses.</li>
           </ul>
-          <image href="../../assets/images/coolantLinesAndBolt.jpg" />
+          <image href="../../assets/images/coolantLinesAndBolt.jpg"
+            alt="Coolant hoses and bolts on the right cylinder head cover" />
           <note>
             <p>Remove the coolant hoses only from the firewall side.</p>
           </note>
@@ -48,7 +46,8 @@
             <li>Release the spark plug wires from the clips.</li>
             <li>Release the spark plug wires from the spark plugs.</li>
           </ul>
-          <image href="../../assets/images/plugwiresclipRH.jpg" />
+          <image href="../../assets/images/plugwiresclipRH.jpg"
+            alt="Right-side spark plug wires and clips" />
         </info>
       </step>
 
@@ -57,22 +56,17 @@
         <info>
           <ul>
             <li>Remove and discard the four bolts.</li>
-            <li>Lift the cylinder head cover upward to remove it.</li>
+            <li>Lift and remove the cylinder head cover.</li>
             <li>Remove the right cover gasket.</li>
           </ul>
-          <image href="../../assets/images/rightCylHeadCover.jpg" />
+          <image href="../../assets/images/rightCylHeadCover.jpg"
+            alt="Right cylinder head cover and gasket" />
         </info>
       </step>
-
-
     </steps>
-
     <result>
-      <p>The right cylinder head cover has been removed.</p>
+      <p>The right cylinder head cover is removed.</p>
       <p>Reinstall the components in reverse order.</p>
     </result>
-    <postreq>
-      <p>Inspect the cylinder head cover and mating surfaces before installing replacement gaskets.</p>
-    </postreq>
   </taskbody>
 </task>
